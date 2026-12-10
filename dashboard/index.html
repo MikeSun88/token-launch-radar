@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p>Protocols that record no token yet, priced by their traded peers — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stamp" id="stamp"></div>
+</header>
+
+<section class="funnel" id="funnel" aria-label="How the board was built"></section>
+
+<section class="model" aria-label="Value model">
+  <strong>Model — peer-priced radar v1.</strong>
+  <span>implied = TVL × peer multiple × momentum × maturity × confidence.</span>
+  <span>Peer multiple is the median market-cap/TVL of traded protocols in the same category
+  (winsorised, shrunk toward the global median; thin categories use the global median).
+  Momentum uses 7-day TVL change, maturity how long the protocol has run with no token recorded.
+  The band re-prices at the peer 25th–75th percentile. This ranks what a launch could be worth
+  if the record stayed as it is — it does not predict that a token launches, or when.</span>
+</section>
+
+<section class="toolbar" aria-label="Filters">
+  <label>Search <input id="q" type="search" placeholder="name, category, chain"></label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Oldest first</option>
+      <option value="band">Widest band</option>
+    </select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only (TVL ≥ $50M floor)</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="boardwrap" aria-label="Ranked board">
+    <table class="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+        <th class="num">Peer ×</th><th class="num">Implied value</th><th>Band</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Clear the search or pick another category.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="live" aria-label="Already trading, for comparison">
+  <h2>Already trading — the peers that set the price</h2>
+  <p>These record a token, so they are never ranked above. Their market-cap/TVL is what the model borrows.</p>
+  <div class="livegrid" id="live"></div>
+</section>
+
+<footer>
+  <p id="source"></p>
+  <p>“Records no token” is DefiLlama’s record, not proof none exists. Wrapped, staked, bridged and
+  exchange products are screened out: their TVL is another token in a wrapper, not a launch waiting to happen.
+  Farm plans are a starting point, not financial advice — capital in a protocol can be lost.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
